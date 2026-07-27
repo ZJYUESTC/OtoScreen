@@ -1,0 +1,10 @@
+torch==2.6.0
+torchvision==0.21.0
+numpy==2.1.2
+Pillow==11.0.0
+scikit-learn>=1.4
+
+# Notes
+# - The released E23 checkpoint was trained/evaluated with the PyTorch 2.6 / torchvision 0.21 stack.
+# - If you use NVIDIA GPU acceleration, install the matching CUDA build from pytorch.org.
+# - segment-anything / DINOv2 extras are not required for the default E23 ResNet-50 workflow.

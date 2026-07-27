@@ -1,0 +1,2 @@
+# This package intentionally uses only the Python standard library.
+# No HTTP client, web framework, cloud SDK, API key, or model runtime is required.

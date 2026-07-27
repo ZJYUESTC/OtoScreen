@@ -1,0 +1,13 @@
+{
+  "checkpoint": "weights/final_weak_gated_best.pth",
+  "checkpoint_epoch": 45,
+  "checkpoint_selection": "best validation accuracy",
+  "inference_mode": "EMA with 5-crop test-time augmentation",
+  "test_metrics": {
+    "mAP": 0.9160188606193671,
+    "accuracy": 0.9493975903614458,
+    "macro_precision": 0.9129228989633849,
+    "macro_recall": 0.871135743755462,
+    "macro_f1": 0.8783257389548926
+  }
+}

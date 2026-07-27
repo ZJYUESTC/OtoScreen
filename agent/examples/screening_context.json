@@ -1,0 +1,13 @@
+{
+  "diagnosis": "acute_otitis_media",
+  "confidence": 0.93,
+  "media_type": "image",
+  "quality_status": "ok",
+  "summary": "The upstream vision model identified a pattern that requires clinical review.",
+  "segmentation_summary": "Tympanic membrane landmarks were visible in the selected frame.",
+  "top3": [
+    { "label": "acute_otitis_media", "probability": 0.93 },
+    { "label": "secretory_otitis_media", "probability": 0.04 },
+    { "label": "normal", "probability": 0.02 }
+  ]
+}
