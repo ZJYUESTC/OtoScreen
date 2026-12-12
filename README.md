@@ -16,6 +16,45 @@ OtoScreen/
 
 All module-specific README files were intentionally removed. The original code, release configurations, checksums, metadata, and checkpoints remain in their respective modules.
 
+## Model Weights Download
+
+The released checkpoints are not stored in this Git repository; they are distributed through Hugging Face at [ZJYUESTC/OtoScreen](https://huggingface.co/ZJYUESTC/OtoScreen). Download them into the paths the scripts expect.
+
+| Module | Checkpoint (repo path) | Hugging Face file | Size |
+| --- | --- | --- | --- |
+| Classification | `classification/weights/final_weak_gated_best.pth` | [classification/final_weak_gated_best.pth](https://huggingface.co/ZJYUESTC/OtoScreen/resolve/main/classification/final_weak_gated_best.pth) | 187.81 MB |
+| Segmentation | `segementation/weights/E23_best_model.pth` | [segmentation/E23_best_model.pth](https://huggingface.co/ZJYUESTC/OtoScreen/resolve/main/segmentation/E23_best_model.pth) | 334.05 MB |
+
+Download with plain HTTPS:
+
+```powershell
+New-Item -ItemType Directory -Force .\classification\weights | Out-Null
+Invoke-WebRequest -Uri 'https://huggingface.co/ZJYUESTC/OtoScreen/resolve/main/classification/final_weak_gated_best.pth?download=true' -OutFile .\classification\weights\final_weak_gated_best.pth
+
+New-Item -ItemType Directory -Force .\segementation\weights | Out-Null
+Invoke-WebRequest -Uri 'https://huggingface.co/ZJYUESTC/OtoScreen/resolve/main/segmentation/E23_best_model.pth?download=true' -OutFile .\segementation\weights\E23_best_model.pth
+```
+
+Download with the Hugging Face CLI (`hf`):
+
+```powershell
+python -m pip install -U huggingface_hub
+hf download ZJYUESTC/OtoScreen classification/final_weak_gated_best.pth --local-dir .\downloads
+hf download ZJYUESTC/OtoScreen segmentation/E23_best_model.pth --local-dir .\downloads
+```
+
+Verify the downloads against the published SHA-256 digests:
+
+```text
+acd9284b25e3e51cfc0325f94aa025fa5c7c42705d9f77071f4f957c427b1808  final_weak_gated_best.pth
+af17cb1f3fcd4d9680d6a36fa077646ffdbc70c5811df6012a9b53d83efd71d0  E23_best_model.pth
+```
+
+```powershell
+Get-FileHash .\classification\weights\final_weak_gated_best.pth -Algorithm SHA256
+Get-FileHash .\segementation\weights\E23_best_model.pth -Algorithm SHA256
+```
+
 ## System Workflow
 
 ```mermaid
@@ -41,7 +80,7 @@ The classifier uses an EfficientNetV2-S global branch plus Top-K local evidence 
 - Input: resize to 640; crop to 576 for test-time augmentation.
 - Local evidence: Top-K feature selection, configured with `K=3`.
 - Fusion: weak-gated global-local fusion with `alpha_max=0.15477` in `configs/final_config.json`.
-- Released checkpoint: `classification/weights/final_weak_gated_best.pth`.
+- Released checkpoint: `classification/weights/final_weak_gated_best.pth` ([download from Hugging Face](https://huggingface.co/ZJYUESTC/OtoScreen/resolve/main/classification/final_weak_gated_best.pth)).
 - Reported release metrics: mAP 0.916019, accuracy 0.949398, macro F1 0.878326.
 - Paper-reported test results on 415 images: mAP 91.60%, Top-1 accuracy 94.94%, Top-3 accuracy 98.80%, and ECE reduced to 0.0414.
 
@@ -72,7 +111,7 @@ EAR-DeepLab extends DeepLabV3-ResNet50 with boundary-guided weak-gated fusion, b
 - Task: 8-class semantic segmentation: background plus seven anatomical structures.
 - Architecture: DeepLabV3-ResNet50 with a high-resolution local branch and post-ASPP boundary weak-gated fusion.
 - Final experiment: `E23_highres_postaspp_boundary_guided_proto_focuscls`.
-- Released checkpoint: `segementation/weights/E23_best_model.pth`.
+- Released checkpoint: `segementation/weights/E23_best_model.pth` ([download from Hugging Face](https://huggingface.co/ZJYUESTC/OtoScreen/resolve/main/segmentation/E23_best_model.pth)).
 - Initialization checkpoint: `segementation/weights/deeplabv3_resnet50_coco.pth`.
 - Best epoch: 148.
 - Reported release metrics: test mIoU 0.6928766 and test mDice 0.8115814.
